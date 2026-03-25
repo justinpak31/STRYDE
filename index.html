@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRYDE - AI Fitness Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #B8956A;
+            --primary-dark: #8E6F47;
+            --primary-light: #D9C8B0;
+            --primary-text: #9e968e;
+            --black: #1A1A1A;
+            --gray: #f5f5f5;
+            --dark-gray: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--primary-light);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-text);
+        }
+
+        .cta-button {
+            padding: 0.7rem 1.8rem;
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary);
+            color: var(--black);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--dark-gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .primary-button {
+            padding: 1rem 2.5rem;
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .primary-button:hover {
+            background-color: var(--primary);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            padding: 1rem 2.5rem;
+            background-color: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+            border-radius: 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .secondary-button:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow-button {
+            background-color: var(--black);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 2rem;
+            color: var(--white);
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow-button:hover {
+            background-color: #444444;
+        }
+
+        .arrow-button.left {
+            order: -1;
+        }
+
+        .arrow-button.right {
+            order: 1;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #888888;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--black);
+        }
+
+        .dot:hover {
+            background-color: #444444;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .floating-card.active {
+            opacity: 1;
+        }
+
+        .card-1 {
+            animation-delay: 0s;
+        }
+
+        .card-2 {
+            animation-delay: 1s;
+        }
+
+        .card-3 {
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-text {
+            font-size: 1.4rem;
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--black);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 3rem;
+            background-color: var(--gray);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #c4beb5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .feature-card p {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* AI Personalization Section */
+        .ai-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+        }
+
+        .ai-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .ai-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .ai-text p {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .ai-features-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .ai-features-list li {
+            padding: 1rem 0;
+            padding-left: 3rem;
+            position: relative;
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+        }
+
+        .ai-features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: var(--black);
+            font-size: 1.5rem;
+        }
+
+        .ai-visual {
+            position: relative;
+            height: 400px;
+            background-color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-text);
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .ai-visual-text {
+            max-width: 300px;
+            line-height: 1.8;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: var(--primary-text);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--gray);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-text);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--primary-text);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 2rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .primary-button, .secondary-button {
+                width: 100%;
+                text-align: center;
+            }
+
+            .ai-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features {
+                padding: 3rem 2rem;
+            }
+
+            .ai-section {
+                padding: 3rem 2rem;
+            }
+
+            .cta-section {
+                padding: 3rem 2rem;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Chat Widget */
+        .chat-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .chat-toggle:hover {
+            background-color: #333;
+            transform: scale(1.08);
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 5.5rem;
+            right: 2rem;
+            width: 340px;
+            max-height: 520px;
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .chat-widget.open {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        .chat-header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-title {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .chat-header-sub {
+            font-size: 0.75rem;
+            color: var(--primary-text);
+            margin-top: 0.15rem;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            min-height: 180px;
+            max-height: 260px;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-radius: 2px;
+        }
+
+        .chat-msg.bot {
+            background-color: var(--gray);
+            color: var(--black);
+            align-self: flex-start;
+            border-left: 3px solid var(--primary);
+        }
+
+        .chat-msg.user {
+            background-color: var(--black);
+            color: var(--white);
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            padding: 0.8rem 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+            outline: none;
+            font-family: inherit;
+            border-radius: 2px;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send {
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: background-color 0.2s;
+        }
+
+        .chat-send:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">STRYDE</div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#ai">AI Technology</a></li>
+            <li><a href="#cta">Get Started</a></li>
+        </ul>
+        <button class="cta-button">Download</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Personal AI Fitness Coach</h1>
+            <p>STRYDE adapts to your fitness journey, learning from every workout to provide personalized guidance tailored just for you.</p>
+            <div class="hero-buttons">
+                <button class="primary-button">Join for Free</button>
+                <button class="secondary-button">Watch Demo</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <button class="arrow-button left" id="prevBtn">‹</button>
+            <div class="carousel-container">
+                <div class="floating-card card-1 active">
+                    <div class="card-title">Adaptive Learning</div>
+                    <div class="card-text">Learns your fitness level and preferences with every session</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-title">Real-Time Feedback</div>
+                    <div class="card-text">Get instant guidance and form corrections during workouts</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-title">Progress Analytics</div>
+                    <div class="card-text">Track improvements and celebrate milestones automatically</div>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <button class="arrow-button right" id="nextBtn">›</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose STRYDE</h2>
+        <p class="section-subtitle">A complete fitness experience powered by intelligent AI</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Tech</h3>
+                <p>Advanced machine learning algorithms that evolve with your fitness journey, providing increasingly accurate recommendations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h3>Personalized Plans</h3>
+                <p>Custom workout routines generated based on your goals, current fitness level, and available equipment</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Smart Analytics</h3>
+                <p>Comprehensive insights into your performance, progress trends, and areas for improvement</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Goal Tracking</h3>
+                <p>Set specific fitness goals and let STRYDE create an intelligent roadmap to achieve them</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile First</h3>
+                <p>Seamlessly train anywhere with our intuitive mobile app and cloud-based progress sync</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Your Privacy</h3>
+                <p>Your health data remains secure with enterprise-grade encryption and privacy controls</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Personalization Section -->
+    <section class="ai-section" id="ai">
+        <div class="ai-content">
+            <div class="ai-text">
+                <h2>AI That Grows With You</h2>
+                <p>STRYDE's advanced AI technology learns from every interaction, understanding your unique fitness style, preferences, and goals.</p>
+                <ul class="ai-features-list">
+                    <li>Adapts intensity based on your performance</li>
+                    <li>Recommends optimal rest periods</li>
+                    <li>Predicts when you're likely to hit plateaus</li>
+                    <li>Continuously improves recommendations</li>
+                    <li>Learns your favorite exercise types</li>
+                </ul>
+                <button class="primary-button">Explore AI Features</button>
+            </div>
+            <div class="ai-visual">
+                <div class="ai-visual-text">
+                    <strong>Intelligent Learning</strong><br>
+                    Every rep, every set, every session teaches STRYDE more about you—optimizing your fitness experience in real-time.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500K+</h3>
+                <p>Users Achieved Goals</p>
+            </div>
+            <div class="stat-item">
+                <h3>95%</h3>
+                <p>User Satisfaction Rate</p>
+            </div>
+            <div class="stat-item">
+                <h3>2.5M+</h3>
+                <p>Workouts Completed</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>AI Coach Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <h2>Ready to Transform Your Fitness?</h2>
+        <p>Join thousands of users who are already experiencing the future of personal fitness training.</p>
+        <button class="primary-button">Get Started Today</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <a href="">Features</a>
+                <a href="">Pricing</a>
+                <a href="">Security</a>
+                <a href="">Updates</a>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="">About Us</a>
+                <a href="">Blog</a>
+                <a href="">Careers</a>
+                <a href="">Press</a>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="">Help Center</a>
+                <a href="">Contact</a>
+                <a href="">Community</a>
+                <a href="">Feedback</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="">Privacy Policy</a>
+                <a href="">Terms of Service</a>
+                <a href="">Cookie Policy</a>
+                <a href="">Compliance</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 STRYDE. All rights reserved. | Genuine fitness for anyone, anywhere, anytime.</p>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <button class="chat-toggle" id="chatToggle" aria-label="Open chat">💬</button>
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div>
+                <div class="chat-header-title">STRYDE Assistant</div>
+                <div class="chat-header-sub">Ask me anything</div>
+            </div>
+            <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot">Hey! 👋 I'm the STRYDE assistant. Ask me anything about STRYDE!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." />
+            <button class="chat-send" id="chatSend">Send</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const cards = document.querySelectorAll('.floating-card');
+        const dots = document.querySelectorAll('.dot');
+        const totalCards = cards.length;
+
+        function showSlide(index) {
+            cards.forEach(card => card.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            cards[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            currentSlide = (currentSlide + 1) % totalCards;
+            showSlide(currentSlide);
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', function() {
+            currentSlide = (currentSlide - 1 + totalCards) % totalCards;
+            showSlide(currentSlide);
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', function() {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Chat Widget
+        const faqs = [
+            { keywords: ['stryde'],                                       answer: "STRYDE is an AI-powered fitness companion that learns from your workouts and delivers personalized training plans, real-time feedback, and smart progress tracking." },
+            { keywords: ['ai', 'algorithm', 'learn', 'adapt'],            answer: "STRYDE's AI analyzes your performance data after every session — adapting intensity, rest periods, and exercise recommendations to match your evolving fitness level." },
+            { keywords: ['free', 'cost', 'price', 'pay', 'pricing'],      answer: "Yes! STRYDE offers a free tier so you can get started right away. Premium plans with advanced AI features are also available." },
+            { keywords: ['device', 'ios', 'android', 'phone', 'mobile'],  answer: "STRYDE is available on iOS and Android. Your progress syncs automatically across all your devices via the cloud." },
+            { keywords: ['start', 'begin', 'sign', 'join', 'register'],   answer: "Hit 'Join for Free' at the top of the page, create an account, complete a quick fitness assessment, and STRYDE will generate your first personalized plan instantly." },
+            { keywords: ['private', 'privacy', 'data', 'secure', 'safe'], answer: "Absolutely. Your health and fitness data is protected with enterprise-grade encryption. We never sell your data to third parties." }
+        ];
+
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWidget = document.getElementById('chatWidget');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+
+        chatToggle.addEventListener('click', () => {
+            chatWidget.classList.toggle('open');
+            if (chatWidget.classList.contains('open')) chatInput.focus();
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWidget.classList.remove('open');
+        });
+
+        function addMessage(text, type) {
+            const msg = document.createElement('div');
+            msg.classList.add('chat-msg', type);
+            msg.textContent = text;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotReply(input) {
+            const lower = input.toLowerCase();
+            for (const faq of faqs) {
+                if (faq.keywords.some(k => lower.includes(k))) return faq.answer;
+            }
+            return "I'm not sure about that one! Try asking about STRYDE's features, pricing, devices, or privacy.";
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            chatInput.value = '';
+            setTimeout(() => addMessage(getBotReply(text), 'bot'), 350);
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+    </script>
+</body>
+</html>
